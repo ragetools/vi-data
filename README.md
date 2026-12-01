@@ -1,0 +1,179 @@
+# vi-data
+
+GTA VI game data dumps for build `xboxsx-930` (Xbox Series 1.0.2.1).
+
+Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game data dump. Fields whose names have not yet been recovered appear as 32-bit hex hashes (`0xHHHHHHHH` or `hash_HHHHHHHH`).
+
+## Files
+
+| Path | Contents |
+| --- | --- |
+| [vehicles.json](vehicles.json) | 327 vehicles with model definitions, handling entries, performance/ratings data, and archive parts. |
+| [weapons.json](weapons.json) | 111 weapons with default parts, attachment slots/conditions/materials, and weapon statistics. |
+| [peds.json](peds.json) | 1,072 named character kits with character counts, tags, and per-slot drawables/variant counts. |
+| [objects.json](objects.json) | 26,531 prop models with LOD variants and archetype bounds, distances, flags, and asset type. |
+| [animations.json](animations.json) | 62,384 clip dictionaries with folder, archive, and clip count. |
+| [clips/](clips) | 479,287 animation clips across 376 files mirrored by dictionary folder path (`clips/<folder>.json`). |
+| [scripts.json](scripts.json) | 746 compiled script programs with hash, name, path, deciphered size, function count, and native call counts. |
+| [unnamed.json](unnamed.json) | 137,507 unnamed archive entries grouped by folder (64-bit MurmurHash3 leaf hash and entry kind). |
+
+## Schemas
+
+### `vehicles.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "vehicles": [
+    {
+      "name": "216cstreamer",
+      "archive": "levels.rpf",
+      "kind": "fragment",
+      "parts": ["callsign_body_01"],
+      "model": { "modelName": "216cstreamer", "vehicleClass": "VC_PLANE" },
+      "handling": { "fMass": 4000 },
+      "performance": { "estimatesRoad.fTopSpeed": 0 }
+    }
+  ]
+}
+```
+
+`kind` and `performance` are `null` when not present in the build.
+
+### `weapons.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "weapons": [
+    {
+      "name": "w_ar_adb_01",
+      "hash": "0x2DC278D6",
+      "group": "longarm",
+      "archive": "data.rpf",
+      "kind": "drawable",
+      "loadouts": 13,
+      "parts": ["w_ar_adb_01_sight_r_01"],
+      "slots": {
+        "Root": [
+          { "model": "w_ar_adb_01", "condition": null, "material_id": "0x..." }
+        ]
+      },
+      "stats": { "ClipInfos.Size": 20 }
+    }
+  ]
+}
+```
+
+`name` and `kind` are `null` when unknown or absent.
+
+### `peds.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "kits": [
+    {
+      "name": "a_f_x_aa_activewear_casual_mixed_low_00",
+      "archive": "packs.rpf",
+      "characters": 40,
+      "tags": { "age": ["young"], "kitType": ["character"], "PedType": ["female"] },
+      "slots": {
+        "brows": { "variants": 1, "parts": ["browsangle_fr1_000_medium_n_full"] }
+      }
+    }
+  ]
+}
+```
+
+### `objects.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "objects": [
+    {
+      "name": "a_td_dcdoor_double_frame",
+      "group": "interior/am_int_dc",
+      "archive": "pack/shared_minigame000/shared_minigame000.rpf",
+      "kind": "drawable",
+      "lods": [],
+      "archetype": {
+        "lod_dist": 60,
+        "hd_texture_dist": 5,
+        "bb_min": [-2.151, -0.174, 0],
+        "bb_max": [2.149, 0.176, 2.65],
+        "bs_radius": 2.531,
+        "flags": 16777216,
+        "asset_type": "drawable"
+      }
+    }
+  ]
+}
+```
+
+`archetype` is `null` when no archetype record exists for the model.
+
+### `animations.json` and `clips/<folder>.json`
+
+`animations.json` lists every clip dictionary; its clips live in `clips/<folder>.json` keyed by dictionary name:
+
+```json
+{
+  "build": "xboxsx-930",
+  "dictionaries": [
+    {
+      "name": "am_aircon_clip",
+      "folder": "levels/americas/props/building/am_aircon",
+      "archive": "levels.rpf",
+      "clips": 53
+    }
+  ]
+}
+```
+
+```json
+{
+  "cin@air_beach_ext_p1_t05": [
+    { "name": "rs_camera_74", "duration": 2.267 }
+  ]
+}
+```
+
+`frames` is included on a clip object when stated by the dump.
+
+### `scripts.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "programs": [
+    {
+      "hash": "0x1F209FEF",
+      "name": "abandonedresearchoutpost",
+      "path": "pack/story000/story000_script.rpf/hash_6f50e302767e8a04/abandonedresearchoutpost",
+      "size": 36816,
+      "functions": 118,
+      "natives": { "0x9410969FAAADA3CB": 45 }
+    }
+  ]
+}
+```
+
+`name` is `null` when unknown; `natives` maps each called native hash to its call-site count.
+
+### `unnamed.json`
+
+```json
+{
+  "build": "xboxsx-930",
+  "total_entries": 1243331,
+  "named_entries": 1105824,
+  "unnamed_entries": 137507,
+  "folders": {
+    "": [
+      { "hash": "0x00CCCEC3697E9802", "kind": "file" }
+    ]
+  }
+}
+```
