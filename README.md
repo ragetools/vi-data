@@ -8,8 +8,8 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
 
 | Path | Contents |
 | --- | --- |
-| [vehicles.json](vehicles.json) | 327 vehicles with model definitions, handling entries, performance/ratings data, and archive parts. |
-| [weapons.json](weapons.json) | 112 weapons with weapon name hash keys, primary model names, default parts, attachment slots/conditions/materials, and weapon statistics. |
+| [vehicles.json](vehicles.json) | 327 vehicles with in-game display names and manufacturers, model definitions, handling entries, performance/ratings data, and archive parts. |
+| [weapons.json](weapons.json) | 112 weapons with weapon name hash keys, in-game display names/specs, primary model names, default parts, attachment slots/conditions/labels/materials, and weapon statistics. |
 | [peds.json](peds.json) | 1,072 named character kits with character counts, tags, and per-slot drawables/variant counts. |
 | [objects.json](objects.json) | 26,531 prop models with LOD variants and archetype bounds, distances, flags, and asset type. |
 | [animations.json](animations.json) | 62,384 clip dictionaries with folder, archive, and clip count. |
@@ -27,6 +27,8 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
   "vehicles": [
     {
       "name": "216cstreamer",
+      "displayName": "Streamer 216-C",
+      "make": "Lapwing",
       "archive": "levels.rpf",
       "kind": "fragment",
       "parts": ["callsign_body_01"],
@@ -49,6 +51,7 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
     {
       "name": "WEAPON_AUTORIFLE_BATTLE",
       "hash": "0x2DC278D6",
+      "displayName": "AdB FRA",
       "model": "w_ar_adb_01",
       "group": "longarm",
       "archive": "data.rpf",
