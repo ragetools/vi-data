@@ -9,7 +9,7 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
 | Path | Contents |
 | --- | --- |
 | [vehicles.json](vehicles.json) | 327 vehicles with model definitions, handling entries, performance/ratings data, and archive parts. |
-| [weapons.json](weapons.json) | 111 weapons with default parts, attachment slots/conditions/materials, and weapon statistics. |
+| [weapons.json](weapons.json) | 112 weapons with weapon name hash keys, primary model names, default parts, attachment slots/conditions/materials, and weapon statistics. |
 | [peds.json](peds.json) | 1,072 named character kits with character counts, tags, and per-slot drawables/variant counts. |
 | [objects.json](objects.json) | 26,531 prop models with LOD variants and archetype bounds, distances, flags, and asset type. |
 | [animations.json](animations.json) | 62,384 clip dictionaries with folder, archive, and clip count. |
@@ -47,8 +47,9 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
   "build": "xboxsx-930",
   "weapons": [
     {
-      "name": "w_ar_adb_01",
+      "name": "WEAPON_AUTORIFLE_BATTLE",
       "hash": "0x2DC278D6",
+      "model": "w_ar_adb_01",
       "group": "longarm",
       "archive": "data.rpf",
       "kind": "drawable",
@@ -65,7 +66,7 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
 }
 ```
 
-`name` and `kind` are `null` when unknown or absent.
+`name` is the weapon's scripting hash key (`joaat(name) == hash`). `model` and `kind` are `null` when absent.
 
 ### `peds.json`
 
