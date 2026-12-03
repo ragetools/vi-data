@@ -8,13 +8,19 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
 
 | Path | Contents |
 | --- | --- |
-| [vehicles.json](vehicles.json) | 327 vehicles with in-game display names and manufacturers, model definitions, handling entries, performance/ratings data, and archive parts. |
-| [weapons.json](weapons.json) | 112 weapons with weapon name hash keys, in-game display names/specs, primary model names, default parts, attachment slots/conditions/labels/materials, and weapon statistics. |
+| [vehicles.json](vehicles.json) | 327 vehicles with in-game display names, manufacturers, descriptions, model definitions, handling entries, performance/ratings data, and archive parts. |
+| [weapons.json](weapons.json) | 112 weapons with weapon name hash keys, in-game display names/specs, descriptions, primary model names, default parts, attachment slots/conditions/labels/materials, and weapon statistics. |
 | [peds.json](peds.json) | 1,072 named character kits with character counts, tags, and per-slot drawables/variant counts. |
 | [objects.json](objects.json) | 26,531 prop models with LOD variants and archetype bounds, distances, flags, and asset type. |
 | [animations.json](animations.json) | 62,384 clip dictionaries with folder, archive, and clip count. |
 | [clips/](clips) | 479,287 animation clips across 376 files mirrored by dictionary folder path (`clips/<folder>.json`). |
-| [scripts.json](scripts.json) | 746 compiled script programs with hash, name, path, deciphered size, function count, and native call counts. |
+| [locations.json](locations.json) | 1,635 Leonida states, counties, districts, cities, neighborhoods, water bodies, streets, and POIs with English names, coordinates, and polygon bounds. |
+| [interiors.json](interiors.json) | 1,359 MLO interiors with rooms, portals, entity counts, entity sets, bounding boxes, English names, and world coordinates. |
+| [weather.json](weather.json) | 168 weather types (`AM_*` and base weathers) with cycle files, precipitation/wind/cloud/atmosphere parameters, and modular weather modifiers. |
+| [timecycles.json](timecycles.json) | 4,564 timecycle modifiers across 41 area/lighting/weather/postfx groups with parameter counts, sample overrides, and submodifiers. |
+| [explosions.json](explosions.json) | 68 explosion tags with centre/edge/frag damage, radius, speed, force, camera shake, VFX, and SFX metadata. |
+| [ptfx.json](ptfx.json) | 226 particle FX assets with effect names, hashes, durations, loop counts, and evolutions. |
+| [scripts.json](scripts.json) | 746 compiled script programs (567 named) with hash, name, path, deciphered size, function count, and native call counts. |
 | [unnamed.json](unnamed.json) | 137,507 unnamed archive entries grouped by folder (64-bit MurmurHash3 leaf hash and entry kind). |
 
 ## Schemas
