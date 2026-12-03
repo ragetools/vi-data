@@ -20,7 +20,17 @@ Every top-level JSON file carries `"build": "xboxsx-930"` alongside its raw game
 | [timecycles.json](timecycles.json) | 4,564 timecycle modifiers across 41 area/lighting/weather/postfx groups with parameter counts, sample overrides, and submodifiers. |
 | [explosions.json](explosions.json) | 68 explosion tags with centre/edge/frag damage, radius, speed, force, camera shake, VFX, and SFX metadata. |
 | [ptfx.json](ptfx.json) | 226 particle FX assets with effect names, hashes, durations, loop counts, and evolutions. |
-| [scripts.json](scripts.json) | 746 compiled script programs (567 named) with hash, name, path, deciphered size, function count, and native call counts. |
+| [map_regions.json](map_regions.json) | 161 simplified Leonida region polygons (state, counties, district, cities, neighborhoods, water bodies) with exact world-space bounds. |
+| [colors.json](colors.json) | 1,010 HUD colors (407 named) with RGBA/hex values, 459 colorblind-adaptive palettes, and shortcodes. |
+| [blips.json](blips.json) | 1,101 blip styles/modifiers (352 named) and 1,609 icon linkages (1,210 named) with resolved colors, labels, and area styles. |
+| [scenarios.json](scenarios.json) | 2,309 ambient ped scenarios (1,536 named) across 29 groups with decoded flags and resolved prop models. |
+| [crimes.json](crimes.json) | 120 crime definitions (106 named `CRIME_*`) with wanted levels, severity, values, witness/dispatch flags, and triggers. |
+| [radio.json](radio.json) | 143 radio stations (all 24 wheel stations named) with 731 titled tracks, artists, and exact durations. |
+| [scanner.json](scanner.json) | 509 police scanner reports, dispatch labels, sentence templates, and speech event parameters. |
+| [audio_banks.json](audio_banks.json) | All 103 `audio.rpf` packs resolved by 64-bit hash plus `core.metadata` inventory and 4,781 AudioConfig names. |
+| [items.json](items.json) | 21,379 `catalog_sp` item database entries across 22 categories with English names, Cash `$` prices, descriptions, and RGB swatches. |
+| [swatches.json](swatches.json) | 11,171 paint, clothing, cosmetic, and weapon RGB/specular color swatches from `shop_swatches`. |
+| [scripts.json](scripts.json) | 746 compiled script programs (607 named) with hash, name, path, deciphered size, function count, and native call counts. |
 | [unnamed.json](unnamed.json) | 137,507 unnamed archive entries grouped by folder (64-bit MurmurHash3 leaf hash and entry kind). |
 
 ## Schemas
